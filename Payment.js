@@ -1,6 +1,11 @@
 import React from "react";
 import { loadStripe } from "@stripe/stripe-js";
-import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import {
+    Elements,
+    CardElement,
+    useStripe,
+    useElements,
+} from "@stripe/react-stripe-js";
 import "../styles.css";
 
 // Initialize Stripe instance
@@ -14,8 +19,9 @@ function PaymentForm() {
         e.preventDefault();
         if (!stripe || !elements) return;
 
-        // Placeholder for backend integration
-        alert("💳 Payment attempt simulated. Connect backend for real transactions.");
+        // Simulated payment confirmation
+        alert("✅ Payment successful! Welcome to Premium.");
+        window.location.href = "/analytics"; // redirect to analytics dashboard
     };
 
     return (

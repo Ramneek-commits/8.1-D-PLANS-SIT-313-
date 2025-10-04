@@ -1,6 +1,5 @@
-// src/App.js
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 // Core components
 import HeaderBar from "./components/HeaderBar";
@@ -17,6 +16,7 @@ import Signup from "./components/Signup";
 // New additions
 import Plans from "./components/Plans";
 import Payment from "./components/Payment";
+import AnalyticsDashboard from "./components/AnalyticsDashboard";
 
 import "./styles.css";
 
@@ -26,8 +26,11 @@ function App() {
       <HeaderBar />
 
       <Routes>
-        {/* Default route → Login page */}
-        <Route path="/" element={<Login />} />
+        {/* Redirect root ("/") → Login */}
+        <Route path="/" element={<Navigate to="/login" />} />
+
+        {/* Login page */}
+        <Route path="/login" element={<Login />} />
 
         {/* Signup page */}
         <Route path="/signup" element={<Signup />} />
@@ -50,6 +53,9 @@ function App() {
 
         {/* Payment page */}
         <Route path="/payment" element={<Payment />} />
+
+        {/* Analytics Dashboard page */}
+        <Route path="/analytics" element={<AnalyticsDashboard />} />
       </Routes>
 
       <Footer />
